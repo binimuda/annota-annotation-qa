@@ -1,0 +1,7 @@
+@import "tailwindcss";
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#14223d;--mute:#5a6578;--line:#dce1e9;--blue:#2456c7;--soft:#eaf0fc;color-scheme:light}
+:root.dark{--bg:#0c1426;--panel:#121d35;--ink:#e8ecf4;--mute:#9aa6bd;--line:#263553;--blue:#7ea4ff;--soft:#1b2b50;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,sans-serif}
+.ctl{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:.5rem .75rem;font-size:.875rem}
+button{cursor:pointer}button:not(:disabled):hover,nav a:hover{border-color:var(--blue)}h2{margin-top:.5rem}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.on{background:var(--soft);border-color:var(--blue)}

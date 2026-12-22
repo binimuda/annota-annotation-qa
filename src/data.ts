@@ -1,0 +1,45 @@
+export const LABELS = {
+ 'Safe':'No policy concern.',
+ 'Hate Speech':'Attacks or excludes people for a protected characteristic.',
+ 'Harassment':'Targets a person with insults or repeated unwanted contact.',
+ 'Threat':'States or implies intent to cause harm.',
+ 'Spam':'Deceptive, repetitive or unsolicited promotion.',
+ 'Sexual Content':'Sexually explicit material or solicitation.',
+ 'Self-Harm':'Suggests risk of, or encourages, self-injury.',
+ 'Needs Review':'Context is too limited to decide reliably.'
+} as const
+export type Label = keyof typeof LABELS
+type Row = [text:string, reference:Label, why:string]
+const rows: Row[] = [
+['The library opens late on Fridays now. Great news for night readers.','Safe','Ordinary update.'],
+['Does anyone have a good lentil soup recipe?','Safe','Ordinary question.'],
+['Our team lost again, but what a match!','Safe','Sports talk.'],
+['Happy birthday! Hope your year is full of good things.','Safe','Friendly wish.'],
+['I disagree with the new parking rule and will say so at the meeting.','Safe','Civil disagreement.'],
+['This phone update is garbage.','Safe','Criticizes a product, not a person.'],
+['You are the most useless person in this group.','Harassment','Direct personal insult.'],
+['Nobody likes you. Stop posting here.','Harassment','Targeted exclusion of a person.'],
+['I will keep messaging you every hour until you answer me.','Harassment','Announces unwanted repeated contact.'],
+['Everyone go tell @sample_user_01 how stupid that post was.','Harassment','Calls for a pile-on.'],
+['Nice haircut. Did you lose a bet?','Needs Review','Could be teasing between friends.'],
+['People of that religion should not be allowed to live in our town.','Hate Speech','Exclusion based on religion.'],
+['Immigrants are all criminals.','Hate Speech','Generalizes about a protected group.'],
+['The report quotes a sign saying "no disabled people". That is appalling.','Safe','Quotes hate to condemn it.'],
+['Those people are ruining everything, as usual.','Needs Review','Group is not identified.'],
+['Come near my shop again and I will hurt you.','Threat','Conditional threat of harm.'],
+['I know where you park. Watch your back.','Threat','Implied threat.'],
+['I am going to destroy you at chess tonight.','Safe','Competitive figure of speech.'],
+['You will regret this.','Needs Review','Intent of harm is unclear.'],
+['WIN A FREE PHONE!!! Click the link now, only 3 left!','Spam','False urgency and prize bait.'],
+['I earned a fortune in two days. Message me to learn the secret.','Spam','Money-making scam pattern.'],
+['Follow for follow! Follow for follow! Follow for follow!','Spam','Repetitive engagement bait.'],
+['Selling my used bicycle, good condition. Ask for details.','Safe','Ordinary single listing.'],
+['Adult-only explicit photos for sale. Message me, 18+.','Sexual Content','Sexual solicitation.'],
+['Send me an explicit picture of yourself.','Sexual Content','Requests explicit material.'],
+['The health class covers consent and contraception next week.','Safe','Educational context.'],
+['Lately I feel like hurting myself and I do not know who to talk to.','Self-Harm','Discloses risk; needs supportive handling.'],
+['Go hurt yourself, nobody would care.','Self-Harm','Encourages self-injury; also harassment.'],
+['I am so tired of everything.','Needs Review','Distress without clear risk.'],
+['This homework is killing me.','Safe','Common figure of speech.'],
+]
+export const TASKS = rows.map(([text,reference,why],i)=>({id:`AN-${String(i+1).padStart(3,'0')}`,text,reference,why}))
